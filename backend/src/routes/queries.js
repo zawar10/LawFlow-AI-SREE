@@ -3,6 +3,7 @@ const mongoose = require('mongoose');
 const { Query } = require('../models');
 const { HttpError, requireAuth, requireRole } = require('../middleware');
 const { findCategory } = require('../data/categories');
+const { lawsFor, DISCLAIMER } = require('../data/laws');
 
 const router = express.Router();
 const MAX_LENGTH = 2000;
@@ -19,6 +20,15 @@ function toResult(q) {
   };
 }
 
+// A query with the guidance for its category (FYP-7).
+function toGuidance(q) {
+  return {
+    ...toResult(q),
+    laws: lawsFor(q.category),
+    disclaimer: DISCLAIMER,
+  };
+}
+
 // FYP-5/FYP-6: save a problem description and its chosen category to the user's history.
 router.post('/', async (req, res) => {
   const description = String(req.body?.description ?? '').trim();
@@ -30,7 +40,7 @@ router.post('/', async (req, res) => {
   if (Object.keys(errors).length) throw new HttpError(400, 'Please fix the highlighted fields', errors);
 
   const query = await Query.create({ user: req.user.id, description, category });
-  res.status(201).json({ query: toResult(query) });
+  res.status(201).json({ query: toGuidance(query) });
 });
 
 // FYP-5: the user's own history, newest first.
@@ -43,7 +53,7 @@ router.get('/:id', async (req, res) => {
   if (!mongoose.isValidObjectId(req.params.id)) throw new HttpError(404, 'Query not found');
   const query = await Query.findOne({ _id: req.params.id, user: req.user.id });
   if (!query) throw new HttpError(404, 'Query not found');
-  res.json({ query: toResult(query) });
+  res.json({ query: toGuidance(query) });
 });
 
 module.exports = router;

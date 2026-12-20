@@ -15,6 +15,16 @@ export function Field({ label, name, error, children, hint }) {
   );
 }
 
+export function Disclaimer({ text }) {
+  return (
+    <p className="disclaimer">
+      <strong>Disclaimer: </strong>
+      {text ||
+        'LawFlow AI gives general legal information only. It is not legal advice and does not replace a qualified lawyer.'}
+    </p>
+  );
+}
+
 export function Notice({ kind = 'info', children }) {
   if (!children) return null;
   return <div className={`notice notice-${kind}`}>{children}</div>;

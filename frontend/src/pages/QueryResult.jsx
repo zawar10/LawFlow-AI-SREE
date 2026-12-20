@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { api } from '../api';
 import { useAuth } from '../auth';
-import { Notice } from '../components';
+import { Disclaimer, Notice } from '../components';
 import { formatDate } from '../format';
 
 export default function QueryResult() {
@@ -23,9 +23,10 @@ export default function QueryResult() {
   return (
     <div className="stack">
       <div className="row spread">
-        <h1>Your query</h1>
+        <h1>Guidance for your problem</h1>
         <Link to="/queries">Back to my queries</Link>
       </div>
+
       <div className="card">
         <div className="row spread">
           <span className="badge badge-solid">{query.category.name}</span>
@@ -33,6 +34,22 @@ export default function QueryResult() {
         </div>
         <p style={{ whiteSpace: 'pre-wrap' }}>{query.description}</p>
       </div>
+
+      <section className="card">
+        <h2 style={{ marginTop: 0 }}>Laws and sections that may apply</h2>
+        {query.laws.map((law) => (
+          <div className="law" key={`${law.act}-${law.section}`}>
+            <h3>
+              {law.act} — Section {law.section}
+            </h3>
+            <p className="muted small" style={{ margin: 0 }}>
+              {law.summary}
+            </p>
+          </div>
+        ))}
+      </section>
+
+      <Disclaimer text={query.disclaimer} />
     </div>
   );
 }
