@@ -19,4 +19,15 @@ userSchema.methods.toPublic = function toPublic() {
 
 const User = mongoose.models.User || mongoose.model('User', userSchema);
 
-module.exports = { User };
+// A legal problem a client describes. Only its owner can see it.
+const querySchema = new Schema(
+  {
+    user: { type: Schema.Types.ObjectId, ref: 'User', required: true, index: true },
+    description: { type: String, required: true, trim: true, maxlength: 2000 },
+  },
+  { timestamps: true }
+);
+
+const Query = mongoose.models.Query || mongoose.model('Query', querySchema);
+
+module.exports = { User, Query };

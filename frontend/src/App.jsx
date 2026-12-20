@@ -4,6 +4,11 @@ import { Navbar, ProtectedRoute } from './Navbar.jsx';
 import Register from './pages/Register.jsx';
 import Login from './pages/Login.jsx';
 import Dashboard from './pages/Dashboard.jsx';
+import NewQuery from './pages/NewQuery.jsx';
+import MyQueries from './pages/MyQueries.jsx';
+import QueryResult from './pages/QueryResult.jsx';
+
+const client = (page) => <ProtectedRoute roles={['client']}>{page}</ProtectedRoute>;
 
 function Home() {
   const { user } = useAuth();
@@ -41,6 +46,9 @@ export default function App() {
               </ProtectedRoute>
             }
           />
+          <Route path="/queries" element={client(<MyQueries />)} />
+          <Route path="/queries/new" element={client(<NewQuery />)} />
+          <Route path="/queries/:id" element={client(<QueryResult />)} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>

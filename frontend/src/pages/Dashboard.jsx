@@ -3,7 +3,10 @@ import { useAuth } from '../auth';
 
 // Role dashboard: each role sees the actions it is allowed to take.
 const ACTIONS = {
-  client: [],
+  client: [
+    { to: '/queries/new', title: 'Describe a problem', text: 'Write what happened and get structured guidance.' },
+    { to: '/queries', title: 'My queries', text: 'See your saved queries, newest first.' },
+  ],
   lawyer: [],
   admin: [],
 };

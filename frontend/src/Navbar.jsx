@@ -2,7 +2,11 @@ import { NavLink, Navigate, useNavigate } from 'react-router';
 import { useAuth } from './auth';
 
 const LINKS = {
-  client: [['/dashboard', 'Dashboard']],
+  client: [
+    ['/dashboard', 'Dashboard'],
+    ['/queries/new', 'New query'],
+    ['/queries', 'My queries'],
+  ],
   lawyer: [['/dashboard', 'Dashboard']],
   admin: [['/dashboard', 'Dashboard']],
 };
