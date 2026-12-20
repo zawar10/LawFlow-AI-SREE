@@ -8,7 +8,8 @@ const BASE = process.env.MONGODB_URI_TEST || 'mongodb://127.0.0.1:27017';
 async function startDB(name) {
   await connectDB(`${BASE}/lawflow_test_${name}`);
   await mongoose.connection.db.dropDatabase();
-  await Promise.all(Object.values(mongoose.models).map((m) => m.init()));
+  // Rebuild indexes (e.g. unique email) after the drop.
+  await Promise.all(Object.values(mongoose.models).map((m) => m.createIndexes()));
 }
 
 async function clearDB() {

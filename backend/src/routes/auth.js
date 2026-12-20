@@ -12,9 +12,12 @@ router.post('/register', async (req, res) => {
   const errors = validateRegistration(req.body || {});
   if (Object.keys(errors).length) throw new HttpError(400, 'Please fix the highlighted fields', errors);
 
-  const { name, email, password, role = 'client' } = req.body;
+  const { name, password, role = 'client' } = req.body;
+  const email = req.body.email.trim().toLowerCase();
+  if (await User.exists({ email })) throw new HttpError(409, 'This email is already registered');
+
   const passwordHash = await bcrypt.hash(password, SALT_ROUNDS);
-  const user = await User.create({ name: name.trim(), email: email.trim(), passwordHash, role });
+  const user = await User.create({ name: name.trim(), email, passwordHash, role });
   res.status(201).json({ message: 'Account created. Please log in.', user: user.toPublic() });
 });
 
