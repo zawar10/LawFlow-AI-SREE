@@ -26,6 +26,10 @@ const querySchema = new Schema(
     user: { type: Schema.Types.ObjectId, ref: 'User', required: true, index: true },
     description: { type: String, required: true, trim: true, maxlength: 2000 },
     category: { type: String, required: true, enum: CATEGORY_KEYS },
+    // FYP-16: what the AI detected when the query was saved, and who chose the final category.
+    aiCategory: { type: String, enum: [...CATEGORY_KEYS, null], default: null },
+    aiConfidence: { type: Number, min: 0, max: 1, default: null },
+    categorySource: { type: String, enum: ['ai', 'manual'], default: 'manual' },
   },
   { timestamps: true }
 );

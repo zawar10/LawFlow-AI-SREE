@@ -80,6 +80,30 @@ describe('FYP-14 NLP service client with manual fallback', () => {
   });
 });
 
+describe('FYP-16 the AI result is stored with the query', () => {
+  test('keeping a confident AI suggestion marks the category as detected by AI', async () => {
+    const { auth } = await loginAs('client');
+    const res = await request(app).post('/api/queries').set(auth).send({ description: 'fake instagram account', category: 'cybercrime' });
+    expect(res.body.query).toMatchObject({ categorySource: 'ai', ai: { key: 'cybercrime', name: 'Cybercrime', confidence: 0.86 } });
+  });
+
+  test('when the user picks another category, the choice wins and the AI guess is kept for review', async () => {
+    const { auth } = await loginAs('client');
+    const res = await request(app).post('/api/queries').set(auth).send({ description: 'fake instagram account', category: 'harassment' });
+    expect(res.body.query.category.key).toBe('harassment');
+    expect(res.body.query.categorySource).toBe('manual');
+    expect(res.body.query.ai.key).toBe('cybercrime');
+  });
+
+  test('when the service is down the query is still saved with the manual category', async () => {
+    mode = 'error';
+    const { auth } = await loginAs('client');
+    const res = await request(app).post('/api/queries').set(auth).send({ description: 'someone cheated me', category: 'fraud' });
+    expect(res.status).toBe(201);
+    expect(res.body.query).toMatchObject({ categorySource: 'manual', ai: null });
+  });
+});
+
 test('unreachable service is reported as unavailable', async () => {
   const config = require('../src/config');
   const saved = config.mlServiceUrl;

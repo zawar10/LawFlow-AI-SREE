@@ -1,0 +1,24 @@
+{
+  "trainingExamples": 216,
+  "testExamples": 54,
+  "crossValidationAccuracy": 0.736,
+  "testAccuracy": 0.963,
+  "testMacroF1": 0.963,
+  "threshold": 0.5,
+  "shareAboveThreshold": 0.87,
+  "accuracyAboveThreshold": 0.979,
+  "mistakes": [
+    {
+      "text": "boys in the neighbourhood harass my sister when she goes to the market.",
+      "expected": "harassment",
+      "predicted": "property",
+      "confidence": 0.416
+    },
+    {
+      "text": "the seller took the payment for the house but did not transfer ownership.",
+      "expected": "property",
+      "predicted": "fraud",
+      "confidence": 0.529
+    }
+  ]
+}

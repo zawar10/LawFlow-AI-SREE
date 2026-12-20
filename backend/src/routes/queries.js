@@ -14,10 +14,13 @@ router.use(requireAuth, requireRole('client'));
 
 function toResult(q) {
   const category = findCategory(q.category);
+  const aiCategory = q.aiCategory ? findCategory(q.aiCategory) : null;
   return {
     id: q._id.toString(),
     description: q.description,
     category: { key: category.key, name: category.name },
+    categorySource: q.categorySource || 'manual',
+    ai: aiCategory ? { key: aiCategory.key, name: aiCategory.name, confidence: q.aiConfidence } : null,
     createdAt: q.createdAt,
   };
 }
@@ -45,7 +48,13 @@ router.post('/', async (req, res) => {
   if (!findCategory(category)) errors.category = 'Choose the legal category that fits your problem';
   if (Object.keys(errors).length) throw new HttpError(400, 'Please fix the highlighted fields', errors);
 
-  const query = await Query.create({ user: req.user.id, description, category });
+  // FYP-16: record what the AI detects. The user's choice always wins; the source is 'ai' only when
+  // the user kept a confident AI suggestion. If the service is unavailable nothing is recorded.
+  const ai = await mlClient.classify(description);
+  const aiFields = ai.available ? { aiCategory: ai.category, aiConfidence: ai.confidence } : {};
+  const categorySource = ai.available && ai.confident && ai.category === category ? 'ai' : 'manual';
+
+  const query = await Query.create({ user: req.user.id, description, category, categorySource, ...aiFields });
   res.status(201).json({ query: toGuidance(query) });
 });
 

@@ -12,7 +12,10 @@
   },
   "jest": {
     "testEnvironment": "node",
-    "testTimeout": 20000
+    "testTimeout": 20000,
+    "setupFiles": [
+      "<rootDir>/tests/env.js"
+    ]
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

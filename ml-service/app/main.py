@@ -1,6 +1,6 @@
 """LawFlow NLP service: legal-domain detection for LawFlow AI Version 2.0.
 
-FYP-14 sets up the service and its contract; the trained classifier is added by FYP-16.
+FYP-14 set up the service and its contract; FYP-16 adds the trained classifier.
 Run with:  uvicorn app.main:app --port 8000
 """
 from contextlib import asynccontextmanager
@@ -8,14 +8,15 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
+from .classifier import MODEL_VERSION, DomainClassifier
 from .preprocess import normalise
 
 MODEL = {"classifier": None}
 
 
 def load_model():
-    """Return the trained classifier, or None if no model is available yet."""
-    return None
+    """Load the saved classifier, training it from data/training.csv on first start."""
+    return DomainClassifier.load_or_train()
 
 
 @asynccontextmanager
@@ -25,7 +26,7 @@ async def lifespan(app: FastAPI):
     MODEL["classifier"] = None
 
 
-app = FastAPI(title="LawFlow NLP service", version="0.1.0", lifespan=lifespan)
+app = FastAPI(title="LawFlow NLP service", version="0.2.0", lifespan=lifespan)
 
 
 class ClassifyRequest(BaseModel):
@@ -34,11 +35,13 @@ class ClassifyRequest(BaseModel):
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "modelLoaded": MODEL["classifier"] is not None}
+    return {"status": "ok", "modelLoaded": MODEL["classifier"] is not None, "modelVersion": MODEL_VERSION}
 
 
 @app.post("/classify")
 def classify(request: ClassifyRequest):
+    """Return the most likely legal domain, its probability and up to three alternatives.
+    The text is not stored or logged."""
     text = normalise(request.text)
     if not text:
         raise HTTPException(status_code=422, detail="The text is empty")
