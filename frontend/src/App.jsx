@@ -9,6 +9,7 @@ import MyQueries from './pages/MyQueries.jsx';
 import QueryResult from './pages/QueryResult.jsx';
 import Templates from './pages/Templates.jsx';
 import LawyerProfile from './pages/LawyerProfile.jsx';
+import AdminLawyers from './pages/AdminLawyers.jsx';
 
 const client = (page) => <ProtectedRoute roles={['client']}>{page}</ProtectedRoute>;
 
@@ -53,6 +54,7 @@ export default function App() {
           <Route path="/queries/:id" element={client(<QueryResult />)} />
           <Route path="/templates" element={client(<Templates />)} />
           <Route path="/lawyer/profile" element={<ProtectedRoute roles={['lawyer']}><LawyerProfile /></ProtectedRoute>} />
+          <Route path="/admin/lawyers" element={<ProtectedRoute roles={['admin']}><AdminLawyers /></ProtectedRoute>} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>

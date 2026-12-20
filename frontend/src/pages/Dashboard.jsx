@@ -9,7 +9,7 @@ const ACTIONS = {
     { to: '/templates', title: 'Document templates', text: 'Complaint, FIR and legal notice as PDF.' },
   ],
   lawyer: [{ to: '/lawyer/profile', title: 'My lawyer profile', text: 'Submit your credentials and see your verification status.' }],
-  admin: [],
+  admin: [{ to: '/admin/lawyers', title: 'Lawyer verification', text: 'Approve or reject pending lawyer profiles.' }],
 };
 
 export default function Dashboard() {

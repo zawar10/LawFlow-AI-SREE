@@ -12,7 +12,10 @@ const LINKS = {
     ['/dashboard', 'Dashboard'],
     ['/lawyer/profile', 'My profile'],
   ],
-  admin: [['/dashboard', 'Dashboard']],
+  admin: [
+    ['/dashboard', 'Dashboard'],
+    ['/admin/lawyers', 'Lawyer verification'],
+  ],
 };
 
 export function Navbar() {
