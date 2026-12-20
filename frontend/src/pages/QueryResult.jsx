@@ -49,6 +49,32 @@ export default function QueryResult() {
         ))}
       </section>
 
+      <div className="notice">
+        <strong>Your next step: </strong>
+        {query.nextStep}
+      </div>
+
+      <div className="grid" style={{ gridTemplateColumns: '3fr 2fr' }}>
+        <section className="card">
+          <h2 style={{ marginTop: 0 }}>Action plan</h2>
+          <ol className="steps">
+            {query.actionPlan.map((step, i) => (
+              <li key={step} className={i === 0 ? 'next' : ''}>
+                {step}
+              </li>
+            ))}
+          </ol>
+        </section>
+        <section className="card">
+          <h2 style={{ marginTop: 0 }}>Evidence and documents to collect</h2>
+          <ul className="checklist">
+            {query.checklist.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </section>
+      </div>
+
       <Disclaimer text={query.disclaimer} />
     </div>
   );

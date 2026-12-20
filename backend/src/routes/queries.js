@@ -4,6 +4,7 @@ const { Query } = require('../models');
 const { HttpError, requireAuth, requireRole } = require('../middleware');
 const { findCategory } = require('../data/categories');
 const { lawsFor, DISCLAIMER } = require('../data/laws');
+const { guidanceFor } = require('../data/guidance');
 
 const router = express.Router();
 const MAX_LENGTH = 2000;
@@ -20,11 +21,15 @@ function toResult(q) {
   };
 }
 
-// A query with the guidance for its category (FYP-7).
+// A query with the guidance for its category: laws (FYP-7), action plan and checklist (FYP-8).
 function toGuidance(q) {
+  const { plan, checklist, nextStep } = guidanceFor(q.category);
   return {
     ...toResult(q),
     laws: lawsFor(q.category),
+    actionPlan: plan,
+    nextStep,
+    checklist,
     disclaimer: DISCLAIMER,
   };
 }
