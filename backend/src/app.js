@@ -13,6 +13,7 @@ app.use('/api/auth', require('./routes/auth'));
 app.use('/api/categories', require('./routes/categories'));
 app.use('/api/queries', require('./routes/queries'));
 app.use('/api/templates', require('./routes/templates'));
+app.use('/api/lawyers', require('./routes/lawyers'));
 
 app.use(notFound);
 app.use(errorHandler);

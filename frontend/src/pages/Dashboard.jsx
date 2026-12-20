@@ -8,7 +8,7 @@ const ACTIONS = {
     { to: '/queries', title: 'My queries', text: 'See your saved queries, newest first.' },
     { to: '/templates', title: 'Document templates', text: 'Complaint, FIR and legal notice as PDF.' },
   ],
-  lawyer: [],
+  lawyer: [{ to: '/lawyer/profile', title: 'My lawyer profile', text: 'Submit your credentials and see your verification status.' }],
   admin: [],
 };
 

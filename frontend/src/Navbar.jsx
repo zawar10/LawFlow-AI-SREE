@@ -8,7 +8,10 @@ const LINKS = {
     ['/queries', 'My queries'],
     ['/templates', 'Templates'],
   ],
-  lawyer: [['/dashboard', 'Dashboard']],
+  lawyer: [
+    ['/dashboard', 'Dashboard'],
+    ['/lawyer/profile', 'My profile'],
+  ],
   admin: [['/dashboard', 'Dashboard']],
 };
 

@@ -32,4 +32,29 @@ const querySchema = new Schema(
 
 const Query = mongoose.models.Query || mongoose.model('Query', querySchema);
 
-module.exports = { User, Query };
+// A lawyer's professional profile. Only Approved profiles are listed publicly.
+const lawyerProfileSchema = new Schema(
+  {
+    user: { type: Schema.Types.ObjectId, ref: 'User', required: true, unique: true },
+    fullName: { type: String, required: true, trim: true },
+    barCouncilNumber: { type: String, required: true, trim: true },
+    specialization: { type: String, required: true, enum: CATEGORY_KEYS },
+    city: { type: String, required: true, trim: true },
+    experienceYears: { type: Number, required: true, min: 0, max: 60 },
+    phone: { type: String, required: true, trim: true },
+    credential: {
+      path: { type: String, required: true },
+      originalName: String,
+      mimeType: String,
+      size: Number,
+    },
+    status: { type: String, enum: ['Pending', 'Approved', 'Rejected'], default: 'Pending', index: true },
+    rejectionReason: { type: String, default: '' },
+    reviewedAt: Date,
+  },
+  { timestamps: true }
+);
+
+const LawyerProfile = mongoose.models.LawyerProfile || mongoose.model('LawyerProfile', lawyerProfileSchema);
+
+module.exports = { User, Query, LawyerProfile };
