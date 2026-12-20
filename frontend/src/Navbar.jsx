@@ -50,10 +50,10 @@ export function Navbar() {
             </button>
           </span>
         ) : (
-          <span className="nav-links" style={{ flex: 0 }}>
+          <nav className="nav-auth">
             <NavLink to="/login">Log in</NavLink>
             <NavLink to="/register">Register</NavLink>
-          </span>
+          </nav>
         )}
       </div>
     </header>

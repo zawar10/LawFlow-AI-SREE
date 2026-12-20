@@ -31,6 +31,9 @@ h3 { font-size: 1rem; margin: 0 0 0.25rem; }
 .nav-links { display: flex; gap: 1rem; flex: 1; flex-wrap: wrap; }
 .nav-links a { color: #ddd; text-decoration: none; font-size: 0.92rem; }
 .nav-links a.active, .nav-links a:hover { color: #fff; text-decoration: underline; }
+.nav-auth { display: flex; gap: 1rem; white-space: nowrap; }
+.nav-auth a { color: #ddd; text-decoration: none; font-size: 0.92rem; }
+.nav-auth a.active, .nav-auth a:hover { color: #fff; text-decoration: underline; }
 .nav-user { font-size: 0.85rem; color: #bbb; }
 .nav-user button { margin-left: 0.75rem; }
 
