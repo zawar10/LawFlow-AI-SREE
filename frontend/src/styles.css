@@ -98,3 +98,5 @@ ul.checklist li { margin-bottom: 0.3rem; }
 .law { border-bottom: 1px solid var(--line); padding: 0.6rem 0; }
 .law:last-child { border-bottom: 0; }
 .empty { text-align: center; padding: 2rem; color: var(--muted); border: 1px dashed var(--line); border-radius: var(--radius); background: #fff; }
+.ai-suggestion { border-left-width: 6px; }
+.ai-suggestion .badge { margin-left: 0.4rem; }

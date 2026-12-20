@@ -1,7 +1,8 @@
 import { createContext, useContext, useState } from 'react';
+import { api } from './api';
 
 // Keeps the signed-in user and token for the whole app.
-// Version 1.0: the token lives in localStorage and logout simply removes it.
+// FYP-13: logout ends the session on the server first, then clears the browser.
 const AuthContext = createContext(null);
 const KEY = 'lawflow.session';
 
@@ -22,9 +23,15 @@ export function AuthProvider({ children }) {
     setSession(next);
   };
 
-  const logout = () => {
-    localStorage.removeItem(KEY);
-    setSession(null);
+  const logout = async () => {
+    try {
+      if (session?.token) await api('/auth/logout', { method: 'POST', token: session.token });
+    } catch {
+      // The server could not be reached; the browser session is still cleared below.
+    } finally {
+      localStorage.removeItem(KEY);
+      setSession(null);
+    }
   };
 
   return (

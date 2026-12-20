@@ -23,8 +23,8 @@ export function Navbar() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
 
-  const onLogout = () => {
-    logout();
+  const onLogout = async () => {
+    await logout();
     navigate('/login', { state: { message: 'You have been logged out.' } });
   };
 

@@ -1,6 +1,6 @@
 const express = require('express');
 const bcrypt = require('bcryptjs');
-const { User } = require('../models');
+const { User, RevokedToken } = require('../models');
 const { HttpError, signToken, requireAuth } = require('../middleware');
 const { validateRegistration } = require('../validators');
 
@@ -31,6 +31,16 @@ router.post('/login', async (req, res) => {
   if (!ok) throw new HttpError(401, 'Invalid credentials');
 
   res.json({ token: signToken(user), user: user.toPublic() });
+});
+
+// FYP-13: end the session on the server, so a copied token stops working at once.
+router.post('/logout', requireAuth, async (req, res) => {
+  await RevokedToken.updateOne(
+    { jti: req.user.jti },
+    { $setOnInsert: { jti: req.user.jti, user: req.user.id, expiresAt: new Date(req.user.exp * 1000) } },
+    { upsert: true }
+  );
+  res.json({ message: 'You have been logged out.' });
 });
 
 // The signed-in user's own account.

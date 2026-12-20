@@ -33,6 +33,13 @@ export default function QueryResult() {
           <span className="muted small">Submitted {formatDate(query.createdAt)}</span>
         </div>
         <p style={{ whiteSpace: 'pre-wrap' }}>{query.description}</p>
+        <p className="small muted" style={{ margin: 0 }}>
+          {query.categorySource === 'ai'
+            ? `Category detected by AI (${Math.round(query.ai.confidence * 100)}% confidence) and confirmed by you.`
+            : query.ai
+              ? `Category chosen by you. The AI suggested ${query.ai.name} (${Math.round(query.ai.confidence * 100)}%).`
+              : 'Category chosen by you.'}
+        </p>
       </div>
 
       <section className="card">

@@ -40,7 +40,25 @@ backend/    Node.js 22, Express 5, MongoDB (Mongoose 9), JWT, bcrypt, Multer, PD
   tests/              Jest + Supertest
 frontend/   React 19, Vite, React Router 7
   src/pages/          one file per screen
+ml-service/ Python, FastAPI, scikit-learn — NLP service for legal-domain detection (Version 2.0)
+  app/main.py         /health and /classify
+  app/preprocess.py   lower-casing and masking of personal details
+  app/classifier.py   TF-IDF + logistic regression over the 9 domains
+  data/               training.csv (216 labelled examples) and test.csv (54 held-out examples)
+  train.py            trains the model and writes models/metrics.json
 ```
+
+## Version 2.0 progress (Sprint 3)
+
+| Jira | Change | Type |
+| --- | --- | --- |
+| FYP-13 | Logout revokes the token on the server (RevokedToken collection with TTL) | Corrective |
+| FYP-14 | Separate Python NLP service; backend client with 3 s timeout and manual fallback | Adaptive |
+| FYP-16 | AI detects the legal domain; confident suggestions are pre-selected, the user can change them | Perfective |
+
+Model results (`python train.py`): 5-fold cross-validation accuracy 0.74 on the training set; accuracy 0.96 on
+the 54 held-out examples; 87% of held-out examples reach the 0.5 confidence threshold. All examples were written
+by the team, so accuracy on real user text is expected to be lower; the user always confirms the category.
 
 ## Run locally
 
@@ -57,6 +75,11 @@ cd ../frontend
 cp .env.example .env
 npm install
 npm run dev               # http://localhost:5173
+
+cd ../ml-service          # Version 2.0 NLP service (optional: the app falls back to manual selection)
+python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
+pip install -r requirements-dev.txt
+uvicorn app.main:app --port 8000
 ```
 
 ## Tests
@@ -64,6 +87,7 @@ npm run dev               # http://localhost:5173
 ```bash
 cd backend && npm test    # Jest + Supertest, uses the local MongoDB (database lawflow_test_*)
 cd frontend && npm test   # Vitest
+cd ml-service && pytest   # PyTest
 ```
 
 ## Disclaimer
