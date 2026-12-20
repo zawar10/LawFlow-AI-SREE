@@ -40,7 +40,7 @@ export default function QueryResult() {
         {query.laws.map((law) => (
           <div className="law" key={`${law.act}-${law.section}`}>
             <h3>
-              {law.act} — Section {law.section}
+              {law.act} — {/^\d/.test(law.section) ? `Section ${law.section}` : law.section}
             </h3>
             <p className="muted small" style={{ margin: 0 }}>
               {law.summary}
