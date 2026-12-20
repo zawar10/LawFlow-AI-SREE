@@ -1,7 +1,7 @@
 const express = require('express');
 const bcrypt = require('bcryptjs');
 const { User } = require('../models');
-const { HttpError } = require('../middleware');
+const { HttpError, signToken, requireAuth } = require('../middleware');
 const { validateRegistration } = require('../validators');
 
 const router = express.Router();
@@ -16,6 +16,25 @@ router.post('/register', async (req, res) => {
   const passwordHash = await bcrypt.hash(password, SALT_ROUNDS);
   const user = await User.create({ name: name.trim(), email: email.trim(), passwordHash, role });
   res.status(201).json({ message: 'Account created. Please log in.', user: user.toPublic() });
+});
+
+// FYP-4: log in with email and password; returns a signed token and the user's role.
+router.post('/login', async (req, res) => {
+  const { email, password } = req.body || {};
+  if (!email || !password) throw new HttpError(400, 'Email and password are required');
+
+  const user = await User.findOne({ email: String(email).trim().toLowerCase() });
+  const ok = user && (await bcrypt.compare(String(password), user.passwordHash));
+  if (!ok) throw new HttpError(401, 'Invalid credentials');
+
+  res.json({ token: signToken(user), user: user.toPublic() });
+});
+
+// The signed-in user's own account.
+router.get('/me', requireAuth, async (req, res) => {
+  const user = await User.findById(req.user.id);
+  if (!user) throw new HttpError(404, 'Account not found');
+  res.json({ user: user.toPublic() });
 });
 
 module.exports = router;

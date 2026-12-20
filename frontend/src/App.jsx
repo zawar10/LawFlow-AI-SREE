@@ -1,25 +1,49 @@
-import { Routes, Route, Link } from 'react-router';
+import { Routes, Route, Link, Navigate } from 'react-router';
+import { AuthProvider, useAuth } from './auth';
+import { Navbar, ProtectedRoute } from './Navbar.jsx';
 import Register from './pages/Register.jsx';
+import Login from './pages/Login.jsx';
+import Dashboard from './pages/Dashboard.jsx';
 
 function Home() {
+  const { user } = useAuth();
+  if (user) return <Navigate to="/dashboard" replace />;
   return (
     <div className="hero">
       <h1>LawFlow AI</h1>
       <p className="muted">A structured first step for legal problems in Pakistan.</p>
-      <Link className="btn btn-primary" to="/register">
-        Create an account
-      </Link>
+      <div className="row" style={{ justifyContent: 'center' }}>
+        <Link className="btn btn-primary" to="/register">
+          Create an account
+        </Link>
+        <Link className="btn" to="/login">
+          Log in
+        </Link>
+      </div>
     </div>
   );
 }
 
 export default function App() {
   return (
-    <main className="container">
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/register" element={<Register />} />
-      </Routes>
-    </main>
+    <AuthProvider>
+      <Navbar />
+      <main className="container">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/login" element={<Login />} />
+          <Route
+            path="/dashboard"
+            element={
+              <ProtectedRoute>
+                <Dashboard />
+              </ProtectedRoute>
+            }
+          />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </main>
+    </AuthProvider>
   );
 }
