@@ -37,7 +37,7 @@ export function Navbar() {
         <nav className="nav-links">
           {user &&
             (LINKS[user.role] || []).map(([to, label]) => (
-              <NavLink key={to} to={to}>
+              <NavLink key={to} to={to} end>
                 {label}
               </NavLink>
             ))}
