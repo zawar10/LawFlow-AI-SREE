@@ -5,6 +5,7 @@ const { HttpError, requireAuth, requireRole } = require('../middleware');
 const { findCategory } = require('../data/categories');
 const { lawsFor, DISCLAIMER } = require('../data/laws');
 const { guidanceFor } = require('../data/guidance');
+const mlClient = require('../mlClient');
 
 const router = express.Router();
 const MAX_LENGTH = 2000;
@@ -46,6 +47,31 @@ router.post('/', async (req, res) => {
 
   const query = await Query.create({ user: req.user.id, description, category });
   res.status(201).json({ query: toGuidance(query) });
+});
+
+// FYP-14: ask the NLP service which category fits a description. If the service cannot answer,
+// the response says so and the user picks the category manually (v1.0 behaviour).
+router.post('/classify', async (req, res) => {
+  const description = String(req.body?.description ?? '').trim();
+  if (!description) throw new HttpError(400, 'Please describe your problem first', { description: 'Please describe your problem' });
+  if (description.length > MAX_LENGTH) throw new HttpError(400, `Keep the description under ${MAX_LENGTH} characters`);
+
+  const result = await mlClient.classify(description);
+  if (!result.available) {
+    return res.json({
+      available: false,
+      suggestion: null,
+      alternatives: [],
+      message: 'Automatic detection is not available right now. Please choose the category from the list.',
+    });
+  }
+  const named = (key, confidence) => ({ key, name: findCategory(key).name, confidence });
+  return res.json({
+    available: true,
+    suggestion: result.confident ? named(result.category, result.confidence) : null,
+    alternatives: result.alternatives.map((a) => named(a.category, a.confidence)),
+    message: result.confident ? '' : 'We are not sure which category fits. Please choose one from the list.',
+  });
 });
 
 // FYP-5: the user's own history, newest first.

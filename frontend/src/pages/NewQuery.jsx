@@ -14,6 +14,7 @@ export default function NewQuery() {
   const [errors, setErrors] = useState({});
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
+  const [detect, setDetect] = useState({ busy: false, message: '' });
 
   useEffect(() => {
     api('/categories')
@@ -23,6 +24,22 @@ export default function NewQuery() {
 
   const set = (e) => setForm({ ...form, [e.target.name]: e.target.value });
   const chosen = categories.find((c) => c.key === form.category);
+
+  // FYP-14: ask the NLP service for the category; the dropdown stays as the fallback.
+  async function detectCategory() {
+    if (!form.description.trim()) {
+      setErrors({ description: 'Describe your problem first' });
+      return;
+    }
+    setDetect({ busy: true, message: '' });
+    try {
+      const r = await api('/queries/classify', { method: 'POST', token, body: { description: form.description } });
+      if (r.suggestion) setForm((f) => ({ ...f, category: r.suggestion.key }));
+      setDetect({ busy: false, message: r.message || `Suggested category: ${r.suggestion.name}` });
+    } catch {
+      setDetect({ busy: false, message: 'Automatic detection is not available right now. Please choose the category from the list.' });
+    }
+  }
 
   async function onSubmit(e) {
     e.preventDefault();
@@ -62,6 +79,12 @@ export default function NewQuery() {
         </Field>
         <div className="counter">
           {form.description.length} / {MAX}
+        </div>
+        <div className="row" style={{ marginBottom: '0.75rem' }}>
+          <button type="button" className="btn" onClick={detectCategory} disabled={detect.busy}>
+            {detect.busy ? 'Detecting...' : 'Detect category'}
+          </button>
+          {detect.message && <span className="small muted">{detect.message}</span>}
         </div>
         <Field label="Legal category" name="category" error={errors.category} hint={chosen?.description}>
           <select id="category" name="category" value={form.category} onChange={set}>

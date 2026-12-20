@@ -10,4 +10,8 @@ module.exports = {
   clientOrigin: process.env.CLIENT_ORIGIN || 'http://localhost:5173',
   uploadDir: process.env.UPLOAD_DIR || path.join(__dirname, '..', 'uploads'),
   maxUploadBytes: 5 * 1024 * 1024,
+  // FYP-14: the separately deployed NLP service
+  mlServiceUrl: (process.env.ML_SERVICE_URL || 'http://127.0.0.1:8000').replace(/\/$/, ''),
+  mlTimeoutMs: Number(process.env.ML_TIMEOUT_MS) || 3000,
+  mlConfidenceThreshold: Number(process.env.ML_CONFIDENCE_THRESHOLD) || 0.5,
 };

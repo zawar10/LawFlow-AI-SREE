@@ -40,6 +40,9 @@ backend/    Node.js 22, Express 5, MongoDB (Mongoose 9), JWT, bcrypt, Multer, PD
   tests/              Jest + Supertest
 frontend/   React 19, Vite, React Router 7
   src/pages/          one file per screen
+ml-service/ Python, FastAPI — NLP service for legal-domain detection (Version 2.0)
+  app/main.py         /health and /classify
+  app/preprocess.py   lower-casing and masking of personal details
 ```
 
 ## Run locally
@@ -57,6 +60,11 @@ cd ../frontend
 cp .env.example .env
 npm install
 npm run dev               # http://localhost:5173
+
+cd ../ml-service          # Version 2.0 NLP service (optional: the app falls back to manual selection)
+python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
+pip install -r requirements-dev.txt
+uvicorn app.main:app --port 8000
 ```
 
 ## Tests
@@ -64,6 +72,7 @@ npm run dev               # http://localhost:5173
 ```bash
 cd backend && npm test    # Jest + Supertest, uses the local MongoDB (database lawflow_test_*)
 cd frontend && npm test   # Vitest
+cd ml-service && pytest   # PyTest
 ```
 
 ## Disclaimer
