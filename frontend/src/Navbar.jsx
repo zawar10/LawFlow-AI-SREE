@@ -7,6 +7,7 @@ const LINKS = {
     ['/queries/new', 'New query'],
     ['/queries', 'My queries'],
     ['/templates', 'Templates'],
+    ['/lawyers', 'Find a lawyer'],
   ],
   lawyer: [
     ['/dashboard', 'Dashboard'],

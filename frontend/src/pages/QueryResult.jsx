@@ -79,6 +79,9 @@ export default function QueryResult() {
         <Link className="btn" to="/templates">
           Prepare a complaint, FIR or legal notice
         </Link>
+        <Link className="btn" to="/lawyers">
+          Find a verified lawyer
+        </Link>
       </div>
 
       <Disclaimer text={query.disclaimer} />

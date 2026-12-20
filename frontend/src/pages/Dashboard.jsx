@@ -7,6 +7,7 @@ const ACTIONS = {
     { to: '/queries/new', title: 'Describe a problem', text: 'Write what happened and get structured guidance.' },
     { to: '/queries', title: 'My queries', text: 'See your saved queries, newest first.' },
     { to: '/templates', title: 'Document templates', text: 'Complaint, FIR and legal notice as PDF.' },
+    { to: '/lawyers', title: 'Find a lawyer', text: 'Search verified lawyers by specialization and city.' },
   ],
   lawyer: [{ to: '/lawyer/profile', title: 'My lawyer profile', text: 'Submit your credentials and see your verification status.' }],
   admin: [{ to: '/admin/lawyers', title: 'Lawyer verification', text: 'Approve or reject pending lawyer profiles.' }],

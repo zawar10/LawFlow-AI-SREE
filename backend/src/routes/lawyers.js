@@ -42,6 +42,29 @@ function validateProfile(body) {
   return errors;
 }
 
+function escapeRegex(text) {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+// FYP-12: search Approved lawyers by specialization and city.
+router.get('/', requireAuth, requireRole('client', 'admin'), async (req, res) => {
+  const filter = { status: 'Approved' };
+  const { specialization, city } = req.query;
+  if (specialization) {
+    if (!findCategory(specialization)) throw new HttpError(400, 'Unknown specialization');
+    filter.specialization = specialization;
+  }
+  if (city && String(city).trim()) filter.city = new RegExp(`^${escapeRegex(String(city).trim())}$`, 'i');
+
+  const lawyers = await LawyerProfile.find(filter).sort({ experienceYears: -1, fullName: 1 });
+  res.json({
+    lawyers: lawyers.map((p) => {
+      const { id, fullName, specialization: spec, city: c, experienceYears, phone } = toProfile(p);
+      return { id, fullName, specialization: spec, city: c, experienceYears, phone };
+    }),
+  });
+});
+
 // FYP-10: a lawyer sees their own profile and its verification status.
 router.get('/me', requireAuth, requireRole('lawyer'), async (req, res) => {
   const profile = await LawyerProfile.findOne({ user: req.user.id });

@@ -10,6 +10,7 @@ import QueryResult from './pages/QueryResult.jsx';
 import Templates from './pages/Templates.jsx';
 import LawyerProfile from './pages/LawyerProfile.jsx';
 import AdminLawyers from './pages/AdminLawyers.jsx';
+import FindLawyers from './pages/FindLawyers.jsx';
 
 const client = (page) => <ProtectedRoute roles={['client']}>{page}</ProtectedRoute>;
 
@@ -55,6 +56,7 @@ export default function App() {
           <Route path="/templates" element={client(<Templates />)} />
           <Route path="/lawyer/profile" element={<ProtectedRoute roles={['lawyer']}><LawyerProfile /></ProtectedRoute>} />
           <Route path="/admin/lawyers" element={<ProtectedRoute roles={['admin']}><AdminLawyers /></ProtectedRoute>} />
+          <Route path="/lawyers" element={client(<FindLawyers />)} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
