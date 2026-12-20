@@ -7,6 +7,7 @@ import Dashboard from './pages/Dashboard.jsx';
 import NewQuery from './pages/NewQuery.jsx';
 import MyQueries from './pages/MyQueries.jsx';
 import QueryResult from './pages/QueryResult.jsx';
+import Templates from './pages/Templates.jsx';
 
 const client = (page) => <ProtectedRoute roles={['client']}>{page}</ProtectedRoute>;
 
@@ -49,6 +50,7 @@ export default function App() {
           <Route path="/queries" element={client(<MyQueries />)} />
           <Route path="/queries/new" element={client(<NewQuery />)} />
           <Route path="/queries/:id" element={client(<QueryResult />)} />
+          <Route path="/templates" element={client(<Templates />)} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>

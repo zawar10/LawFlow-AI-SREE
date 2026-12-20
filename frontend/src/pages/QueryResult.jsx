@@ -75,6 +75,12 @@ export default function QueryResult() {
         </section>
       </div>
 
+      <div className="row">
+        <Link className="btn" to="/templates">
+          Prepare a complaint, FIR or legal notice
+        </Link>
+      </div>
+
       <Disclaimer text={query.disclaimer} />
     </div>
   );

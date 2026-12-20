@@ -12,6 +12,7 @@ app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/categories', require('./routes/categories'));
 app.use('/api/queries', require('./routes/queries'));
+app.use('/api/templates', require('./routes/templates'));
 
 app.use(notFound);
 app.use(errorHandler);

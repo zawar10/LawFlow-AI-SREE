@@ -6,6 +6,7 @@ const ACTIONS = {
   client: [
     { to: '/queries/new', title: 'Describe a problem', text: 'Write what happened and get structured guidance.' },
     { to: '/queries', title: 'My queries', text: 'See your saved queries, newest first.' },
+    { to: '/templates', title: 'Document templates', text: 'Complaint, FIR and legal notice as PDF.' },
   ],
   lawyer: [],
   admin: [],
