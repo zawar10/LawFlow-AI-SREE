@@ -42,8 +42,11 @@ export default function Templates() {
       const a = document.createElement('a');
       a.href = url;
       a.download = `lawflow-${active.key}.pdf`;
+      document.body.appendChild(a);
       a.click();
-      URL.revokeObjectURL(url);
+      a.remove();
+      // Revoking straight away can cancel the download in Chrome, so wait a moment.
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
       setMessage({ kind: 'success', text: 'Your PDF has been downloaded.' });
     } catch (err) {
       setErrors(err.errors || {});
