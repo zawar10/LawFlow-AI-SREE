@@ -2,6 +2,7 @@ const express = require('express');
 const mongoose = require('mongoose');
 const { Query } = require('../models');
 const { HttpError, requireAuth, requireRole } = require('../middleware');
+const { findCategory } = require('../data/categories');
 
 const router = express.Router();
 const MAX_LENGTH = 2000;
@@ -9,22 +10,26 @@ const MAX_LENGTH = 2000;
 router.use(requireAuth, requireRole('client'));
 
 function toResult(q) {
+  const category = findCategory(q.category);
   return {
     id: q._id.toString(),
     description: q.description,
+    category: { key: category.key, name: category.name },
     createdAt: q.createdAt,
   };
 }
 
-// FYP-5: save a problem description to the user's query history.
+// FYP-5/FYP-6: save a problem description and its chosen category to the user's history.
 router.post('/', async (req, res) => {
   const description = String(req.body?.description ?? '').trim();
+  const category = String(req.body?.category ?? '');
   const errors = {};
   if (!description) errors.description = 'Please describe your problem';
   else if (description.length > MAX_LENGTH) errors.description = `Keep the description under ${MAX_LENGTH} characters`;
+  if (!findCategory(category)) errors.category = 'Choose the legal category that fits your problem';
   if (Object.keys(errors).length) throw new HttpError(400, 'Please fix the highlighted fields', errors);
 
-  const query = await Query.create({ user: req.user.id, description });
+  const query = await Query.create({ user: req.user.id, description, category });
   res.status(201).json({ query: toResult(query) });
 });
 

@@ -1,4 +1,5 @@
 const mongoose = require('mongoose');
+const { CATEGORY_KEYS } = require('./data/categories');
 
 const { Schema } = mongoose;
 
@@ -24,6 +25,7 @@ const querySchema = new Schema(
   {
     user: { type: Schema.Types.ObjectId, ref: 'User', required: true, index: true },
     description: { type: String, required: true, trim: true, maxlength: 2000 },
+    category: { type: String, required: true, enum: CATEGORY_KEYS },
   },
   { timestamps: true }
 );

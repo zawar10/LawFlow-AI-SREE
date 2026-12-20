@@ -27,7 +27,10 @@ export default function QueryResult() {
         <Link to="/queries">Back to my queries</Link>
       </div>
       <div className="card">
-        <p className="muted small">Submitted {formatDate(query.createdAt)}</p>
+        <div className="row spread">
+          <span className="badge badge-solid">{query.category.name}</span>
+          <span className="muted small">Submitted {formatDate(query.createdAt)}</span>
+        </div>
         <p style={{ whiteSpace: 'pre-wrap' }}>{query.description}</p>
       </div>
     </div>

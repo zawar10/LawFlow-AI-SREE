@@ -34,6 +34,7 @@ export default function MyQueries() {
           <thead>
             <tr>
               <th>Date</th>
+              <th>Category</th>
               <th>Description</th>
               <th />
             </tr>
@@ -42,6 +43,9 @@ export default function MyQueries() {
             {queries.map((q) => (
               <tr key={q.id}>
                 <td className="small">{formatDate(q.createdAt)}</td>
+                <td>
+                  <span className="badge">{q.category.name}</span>
+                </td>
                 <td>{preview(q.description)}</td>
                 <td>
                   <Link to={`/queries/${q.id}`}>Open</Link>
