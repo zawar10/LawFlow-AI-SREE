@@ -57,4 +57,14 @@ const lawyerProfileSchema = new Schema(
 
 const LawyerProfile = mongoose.models.LawyerProfile || mongoose.model('LawyerProfile', lawyerProfileSchema);
 
-module.exports = { User, Query, LawyerProfile };
+// FYP-13: ids of tokens ended at logout. MongoDB deletes each entry once the token would have expired.
+const revokedTokenSchema = new Schema({
+  jti: { type: String, required: true, unique: true },
+  user: { type: Schema.Types.ObjectId, ref: 'User' },
+  expiresAt: { type: Date, required: true },
+});
+revokedTokenSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 });
+
+const RevokedToken = mongoose.models.RevokedToken || mongoose.model('RevokedToken', revokedTokenSchema);
+
+module.exports = { User, Query, LawyerProfile, RevokedToken };
